@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WatchModHub — Configurador de relojes personalizados</title>
+<meta name="description" content="Diseña tu propio reloj modificado eligiendo caja, movimiento, esfera, agujas, bisel y correa. Comprobación de compatibilidad al instante.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="brand-block">
+      <span class="mark" aria-hidden="true"></span>
+      <div>
+        <div class="brand" id="brand-name"></div>
+        <div class="tagline" id="brand-tagline"></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="hero-kicker" id="hero-kicker"></div>
+      <h1 id="hero-title"></h1>
+      <p id="hero-body"></p>
+    </div>
+    <div class="hero-progress">
+      <div class="p-label">
+        <span>Piezas elegidas</span>
+        <strong id="progress-count">0 / 6</strong>
+      </div>
+      <div class="p-track"><div class="p-fill" id="progress-fill" style="width:0%"></div></div>
+    </div>
+  </section>
+
+  <main class="layout">
+    <!-- Aquí se generan automáticamente las secciones de cada categoría -->
+    <div id="categories"></div>
+
+    <!-- Ficha técnica: se actualiza sola según lo que vayas seleccionando -->
+    <aside class="spec-sheet" id="spec-sheet">
+      <div class="sheet-eyebrow">Ficha técnica</div>
+      <h3>Tu configuración</h3>
+      <div class="subtitle">Se actualiza en tiempo real</div>
+      <div id="spec-rows"></div>
+      <div class="spec-total">
+        <span>Total</span>
+        <span class="value" id="spec-total">0,00 €</span>
+      </div>
+      <div class="compat-warnings" id="compat-warnings"></div>
+    </aside>
+  </main>
+
+  <p class="footer-note">
+    Los enlaces de compra son enlaces de afiliado: si compras a través de ellos,
+    puedo recibir una pequeña comisión sin coste extra para ti.
+  </p>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
