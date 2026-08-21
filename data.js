@@ -99,12 +99,12 @@ const CASE_KITS = [
     id: 'kit-diver-classic',
     name: 'Kit diver clásico 40mm (caja + bisel + correa)',
     price: 27.99,
-    img: 'https://ae-pic-a1.aliexpress-media.com/kf/S30b067ea6efd4e8bae1601cd7dc4478ao.jpg_960x960q75.jpg_.avif',
+    img: 'https://ae-pic-a1.aliexpress-media.com/kf/Sd60598c3d22b4f39bddd3b91e8c2d6c73.jpg_960x960q75.jpg_.avif',
     buyLink: 'https://aliexpress.com/PLACEHOLDER-case-skx',
     fitsMovementFamily: ['NH35', 'NH36'],
     diameter: 40,
     lugWidth: 20,
-    note: 'Estilo diver clásico, robusto y con mucha oferta biseles y correas.'
+    note: 'Estilo diver clásico, robusto y con mucha oferta de piezas.'
   },
   {
     id: 'kit-cushion',

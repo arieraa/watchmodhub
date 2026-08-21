@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WatchModHub — Configurador de relojes personalizados</title>
-<meta name="description" content="Diseña tu propio reloj modificado eligiendo caja, movimiento, esfera, agujas, bisel y correa. Comprobación de compatibilidad al instante.">
+<title>WatchModHub — Diseña tu propio reloj modificado</title>
+<meta name="description" content="Configura tu reloj modificado eligiendo movimiento, caja, esfera y agujas. Comprobación de compatibilidad al instante, con enlaces directos de compra.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
@@ -19,40 +19,52 @@
         <div class="tagline" id="brand-tagline"></div>
       </div>
     </div>
+    <nav class="site-nav">
+      <a href="index.html" class="is-active">Inicio</a>
+      <a href="builder.html">Configurador</a>
+    </nav>
   </header>
 
-  <section class="hero">
-    <div>
+  <section class="landing-hero">
+    <div class="landing-hero-inner">
       <div class="hero-kicker" id="hero-kicker"></div>
       <h1 id="hero-title"></h1>
       <p id="hero-body"></p>
+      <a href="builder.html" class="btn-cta">Empieza tu diseño →</a>
     </div>
-    <div class="hero-progress">
-      <div class="p-label">
-        <span>Piezas elegidas</span>
-        <strong id="progress-count">0 / 6</strong>
-      </div>
-      <div class="p-track"><div class="p-fill" id="progress-fill" style="width:0%"></div></div>
+    <div class="landing-hero-diagram" aria-hidden="true">
+      <div class="diagram-ring diagram-ring-1"></div>
+      <div class="diagram-ring diagram-ring-2"></div>
+      <div class="diagram-crosshair"></div>
     </div>
   </section>
 
-  <main class="layout">
-    <!-- Aquí se generan automáticamente las secciones de cada categoría -->
-    <div id="categories"></div>
-
-    <!-- Ficha técnica: se actualiza sola según lo que vayas seleccionando -->
-    <aside class="spec-sheet" id="spec-sheet">
-      <div class="sheet-eyebrow">Ficha técnica</div>
-      <h3>Tu configuración</h3>
-      <div class="subtitle">Se actualiza en tiempo real</div>
-      <div id="spec-rows"></div>
-      <div class="spec-total">
-        <span>Total</span>
-        <span class="value" id="spec-total">0,00 €</span>
+  <section class="how-it-works">
+    <div class="section-heading">
+      <span class="hero-kicker">CÓMO FUNCIONA</span>
+      <h2>Tres pasos hasta tu reloj</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <h3>Elige el movimiento</h3>
+        <p>Empieza por el corazón del reloj. De ahí depende qué esferas, agujas y kits de caja encajarán después.</p>
       </div>
-      <div class="compat-warnings" id="compat-warnings"></div>
-    </aside>
-  </main>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <h3>Combina las piezas</h3>
+        <p>Añade kit de caja, esfera y agujas. Si algo no encaja, te lo decimos al instante — nada de sorpresas al recibir el paquete.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <h3>Compra cada pieza</h3>
+        <p>Cada elección enlaza directo a la compra. Tú decides el ritmo: todo de golpe o pieza a pieza.</p>
+      </div>
+    </div>
+    <div class="how-it-works-cta">
+      <a href="builder.html" class="btn-cta">Ir al configurador →</a>
+    </div>
+  </section>
 
   <p class="footer-note">
     Los enlaces de compra son enlaces de afiliado: si compras a través de ellos,
@@ -60,6 +72,13 @@
   </p>
 
   <script src="data.js"></script>
-  <script src="app.js"></script>
+  <script>
+    document.getElementById('brand-name').textContent = SITE_CONFIG.brandName;
+    document.getElementById('brand-tagline').textContent = SITE_CONFIG.tagline;
+    document.getElementById('hero-kicker').textContent = SITE_CONFIG.heroKicker;
+    document.getElementById('hero-title').textContent = SITE_CONFIG.heroTitle;
+    document.getElementById('hero-body').textContent = SITE_CONFIG.heroBody;
+    document.title = SITE_CONFIG.brandName + ' — Diseña tu propio reloj modificado';
+  </script>
 </body>
 </html>
