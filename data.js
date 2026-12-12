@@ -61,7 +61,7 @@
 const SITE_CONFIG = {
   brandName: 'WatchModHub',
   // 👇 Pon aquí el email de contacto (sale en About y en Privacy)
-  contactEmail: '',
+  contactEmail: 'watchmodhub.info@gmail.com',
   // 👇 Tu nombre o el de tu negocio (sale en los textos legales)
   ownerName: '',
   currency: '€',
