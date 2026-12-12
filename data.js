@@ -38,6 +38,13 @@
 //   fitsMovementFamily: ['NH35', 'NH36']
 // La web compara esto sola y avisa si algo no encaja.
 //
+// crown: posición de la corona ('3', '3.8' o '4'). Si el kit y
+// la esfera la indican y no coinciden, la web avisa (la ventana
+// de fecha quedaría torcida). Si no lo sabes, deja crown: ''.
+//
+// Las correas extra (STRAPS) encajan si su "width" coincide con
+// el lugWidth (ancho entre asas) del kit de caja.
+//
 // ------------------------------------------------------------
 // TEXTOS EN DOS IDIOMAS
 // ------------------------------------------------------------
@@ -57,7 +64,9 @@ const SITE_CONFIG = {
   contactEmail: '',
   // 👇 Tu nombre o el de tu negocio (sale en los textos legales)
   ownerName: '',
-  currency: '€'
+  currency: '€',
+  // 👇 Mes en que revisaste los precios por última vez (año-mes)
+  pricesCheckedOn: '2026-12'
 };
 
 
@@ -115,6 +124,7 @@ const CASE_KITS = [
     img: '',
     buyLink: '',
     fitsMovementFamily: ['NH35', 'NH36'],
+    crown: '3',
     diameter: 40,
     lugWidth: 20,
     note: 'Case, bezel and strap included. A robust diver style with tons of compatible parts.',
@@ -129,6 +139,7 @@ const CASE_KITS = [
     img: '',
     buyLink: '',
     fitsMovementFamily: ['NH35', 'NH36'],
+    crown: '3',
     diameter: 44,
     lugWidth: 22,
     note: 'Case, bezel and strap included. Cushion shape with real wrist presence.',
@@ -143,6 +154,7 @@ const CASE_KITS = [
     img: '',
     buyLink: '',
     fitsMovementFamily: ['MIYOTA82'],
+    crown: '3',
     diameter: 38,
     lugWidth: 18,
     note: 'Case and strap included. A discreet, slim case made for the 8215.',
@@ -163,6 +175,7 @@ const DIALS = [
     img: '',
     buyLink: '',
     fitsMovementFamily: ['NH35', 'NH36'],
+    crown: '3',
     note: 'Catches the light with a radial shine.',
     noteEs: 'Brillo radial que cambia con la luz.',
     look: { style: 'sunburst', color: '#1f3f7a', marker: '#e9e6dc' }
@@ -175,6 +188,7 @@ const DIALS = [
     img: '',
     buyLink: '',
     fitsMovementFamily: ['NH35', 'NH36'],
+    crown: '3',
     note: 'Two-layer dial with cut-out lume markers. Very legible at night.',
     noteEs: 'Esfera de dos capas con índices luminosos recortados. Muy legible de noche.',
     look: { style: 'sandwich', color: '#101214', marker: '#d8e6c8' }
@@ -187,6 +201,7 @@ const DIALS = [
     img: '',
     buyLink: '',
     fitsMovementFamily: ['MIYOTA82'],
+    crown: '3',
     note: 'Clean and simple, a classic dress-watch look.',
     noteEs: 'Limpia y sencilla, look de reloj de vestir clásico.',
     look: { style: 'minimal', color: '#efece4', marker: '#1c1f22' }
@@ -232,6 +247,61 @@ const HANDS = [
     note: 'Elegant slim hands for a dress watch.',
     noteEs: 'Agujas finas y elegantes para reloj de vestir.',
     look: { style: 'thin', color: '#1c1f22', accent: '#1c1f22' }
+  }
+];
+
+
+// ---------- EXTRA STRAPS (correas opcionales) ----------------
+// Opcional: el kit ya trae correa. width = ancho en mm, tiene que
+// coincidir con el lugWidth del kit. look.color = color dibujado.
+const STRAPS = [
+  {
+    id: 'strap-leather-brown-20',
+    name: 'Brown leather strap 20mm',
+    nameEs: 'Correa de piel marrón 20mm',
+    price: 9.00,
+    img: '',
+    buyLink: '',
+    width: 20,
+    note: 'Warm vintage look. Quick-release pins, no tools needed.',
+    noteEs: 'Look vintage cálido. Pasadores rápidos, sin herramientas.',
+    look: { color: '#6b4226' }
+  },
+  {
+    id: 'strap-nato-olive-20',
+    name: 'Olive NATO strap 20mm',
+    nameEs: 'Correa NATO verde oliva 20mm',
+    price: 6.00,
+    img: '',
+    buyLink: '',
+    width: 20,
+    note: 'Tough nylon, the classic field-watch strap.',
+    noteEs: 'Nailon resistente, la correa clásica de reloj de campo.',
+    look: { color: '#4b5531' }
+  },
+  {
+    id: 'strap-rubber-black-22',
+    name: 'Black rubber strap 22mm',
+    nameEs: 'Correa de caucho negra 22mm',
+    price: 11.00,
+    img: '',
+    buyLink: '',
+    width: 22,
+    note: 'Waterproof and comfortable for divers.',
+    noteEs: 'Resistente al agua y cómoda para relojes diver.',
+    look: { color: '#1a1c1e' }
+  },
+  {
+    id: 'strap-leather-black-18',
+    name: 'Black leather strap 18mm',
+    nameEs: 'Correa de piel negra 18mm',
+    price: 8.00,
+    img: '',
+    buyLink: '',
+    width: 18,
+    note: 'Slim and formal, made for dress watches.',
+    noteEs: 'Fina y formal, para relojes de vestir.',
+    look: { color: '#141414' }
   }
 ];
 
@@ -304,6 +374,8 @@ const PARTS = {
   movement: MOVEMENTS,
   kit: CASE_KITS,
   dial: DIALS,
-  hands: HANDS
+  hands: HANDS,
+  strap: typeof STRAPS !== 'undefined' ? STRAPS : []
 };
-const CATEGORY_ORDER = ['movement', 'kit', 'dial', 'hands'];
+const CATEGORY_ORDER = ['movement', 'kit', 'dial', 'hands', 'strap'];
+const OPTIONAL_CATEGORIES = ['strap'];

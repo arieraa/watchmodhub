@@ -233,6 +233,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; line-height: 1.1; le
 .swatch { position: relative; display: block; width: 78%; margin: 4px auto 16px; aspect-ratio: 1; border-radius: 50%; padding: 0; border: 0; background: radial-gradient(circle, #1f2a26 0%, transparent 70%); cursor: pointer; transition: transform .5s var(--ease); }
 .swatch:hover { transform: scale(1.05) rotate(-3deg); }
 .swatch svg, .swatch img { width: 100%; height: 100%; object-fit: contain; }
+.illus-tag { position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%); font-size: .6rem; letter-spacing: .08em; text-transform: uppercase; color: var(--paper-dim); background: var(--panel); border: 1px solid var(--line); padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
+.category-heading h2 small { font-family: var(--body); font-size: .8rem; color: var(--paper-dim); font-weight: 400; }
 .selected-badge { position: absolute; top: 0; right: -6px; background: var(--brass); color: var(--ink); font-size: .66rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 4px 9px; border-radius: 99px; }
 .part-card .name { font-family: var(--display); font-size: 1.15rem; margin: 0 0 4px; }
 .part-card .meta { font-size: .76rem; color: var(--brass); letter-spacing: .04em; margin-bottom: 4px; }

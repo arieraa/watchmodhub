@@ -15,9 +15,9 @@ const WatchArt = (() => {
   const f = n => n.toFixed(1);
 
   // ---------- strap ----------
-  function strap(kit) {
+  function strap(kit, extra) {
     const w = (kit.lugWidth || 20) * 4.6;
-    const col = kit.look.strap;
+    const col = extra && extra.look ? extra.look.color : kit.look.strap;
     return `
       <rect x="${f(C - w / 2)}" y="-10" width="${f(w)}" height="150" rx="10" fill="${col}"/>
       <rect x="${f(C - w / 2)}" y="260" width="${f(w)}" height="150" rx="10" fill="${col}"/>
@@ -186,10 +186,11 @@ const WatchArt = (() => {
   // Full watch: sel = { movement, kit, dial, hands } (part objects or null)
   function watch(sel, label) {
     uid++;
-    const { movement, kit, dial: d, hands: h } = sel;
+    const { movement, kit, dial: d, hands: h, strap: st } = sel;
     const r = dialRadius(kit);
     let body = defs();
-    if (kit) body += strap(kit) + caseBody(kit);
+    if (kit) body += strap(kit, st) + caseBody(kit);
+    else if (st) body += strap({ lugWidth: st.width, look: {} }, st) + ghostCase();
     else body += ghostCase();
     if (d) body += dial(d, r, movement);
     else {
@@ -239,11 +240,24 @@ const WatchArt = (() => {
       <circle cx="${C}" cy="${C}" r="150" fill="${bg}"/><circle cx="${C}" cy="${C}" r="150" fill="url(#dialShade${uid})"/>${hands(h, 150)}</svg>`;
   }
 
+  function strapArt(s) {
+    uid++;
+    const w = (s.width || 20) * 5;
+    return `<svg viewBox="0 0 400 400" role="img" aria-label="${s.name}" xmlns="http://www.w3.org/2000/svg">${defs()}
+      <g transform="rotate(-35 200 200)">
+        <rect x="${f(C - w / 2)}" y="10" width="${f(w)}" height="380" rx="14" fill="${s.look.color}"/>
+        <rect x="${f(C - w / 2)}" y="10" width="${f(w)}" height="380" rx="14" fill="url(#strapShade${uid})" opacity=".55"/>
+        <rect x="${f(C - w / 2 - 6)}" y="170" width="${f(w + 12)}" height="22" rx="5" fill="none" stroke="#c9ccce" stroke-width="6"/>
+        ${[250, 285, 320].map(y => `<circle cx="${C}" cy="${y}" r="4.5" fill="#000" opacity=".55"/>`).join('')}
+      </g></svg>`;
+  }
+
   function partArt(category, part) {
     if (category === 'movement') return movementArt(part);
     if (category === 'kit') return watch({ kit: part }, part.name);
     if (category === 'dial') return dialArt(part);
     if (category === 'hands') return handsArt(part);
+    if (category === 'strap') return strapArt(part);
     return '';
   }
 

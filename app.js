@@ -9,21 +9,25 @@ const LANG = document.documentElement.lang === 'es' ? 'es' : 'en';
 
 const STRINGS = {
   en: {
-    labels: { movement: 'Movement', kit: 'Case kit', dial: 'Dial', hands: 'Hands' },
+    labels: { movement: 'Movement', kit: 'Case kit', dial: 'Dial', hands: 'Hands', strap: 'Extra strap' },
     sub: {
       movement: 'The engine. Start here: it decides which parts fit.',
       kit: 'Case, bezel and strap, sold together.',
       dial: 'The face of your watch.',
-      hands: 'Hour, minute and seconds hands.'
+      hands: 'Hour, minute and seconds hands.',
+      strap: 'Optional. Your case kit already includes one; swap it for a different look.'
     },
     available: n => `${n} options`,
     select: 'Select', selected: 'Selected', remove: 'Remove',
     buy: 'Buy on AliExpress', soon: 'Link coming soon',
-    fits: 'Fits your movement', noFit: m => `Doesn't fit the ${m}`,
+    fits: 'Fits your build', noFit: m => `Doesn't fit the ${m}`,
+    crown: (a, b) => `Dial made for a crown at ${a}, your case has it at ${b}`,
+    width: (a, b) => `${a}mm strap, your case needs ${b}mm`,
+    illus: 'Illustration', optional: 'optional',
     notChosen: 'Not chosen yet',
     total: 'Estimated total', ok: 'All your parts fit together.',
     pickMovement: 'Pick a movement first so we can check what fits.',
-    warn: (cat, name, m) => `${cat}: “${name}” doesn't fit the ${m}.`,
+    warn: (cat, name, why) => `${cat} “${name}”: ${why}.`,
     share: 'Copy link to this build', copied: 'Link copied!',
     reset: 'Start over', progress: (a, b) => `${a} of ${b} parts`,
     viewSummary: 'View build', size: (d, l) => `${d}mm case · ${l}mm strap`,
@@ -31,21 +35,25 @@ const STRINGS = {
     toolsTitle: 'Tools you will need', toolsSub: 'Not optional if you have never done this. Cheap, and they save your dial from scratches.'
   },
   es: {
-    labels: { movement: 'Movimiento', kit: 'Kit de caja', dial: 'Esfera', hands: 'Agujas' },
+    labels: { movement: 'Movimiento', kit: 'Kit de caja', dial: 'Esfera', hands: 'Agujas', strap: 'Correa extra' },
     sub: {
       movement: 'El motor. Empieza aquí: decide qué piezas encajan.',
       kit: 'Caja, bisel y correa, se venden juntos.',
       dial: 'La cara de tu reloj.',
-      hands: 'Agujas de horas, minutos y segundos.'
+      hands: 'Agujas de horas, minutos y segundos.',
+      strap: 'Opcional. Tu kit ya trae una; cámbiala para darle otro aire.'
     },
     available: n => `${n} opciones`,
     select: 'Elegir', selected: 'Elegido', remove: 'Quitar',
     buy: 'Comprar en AliExpress', soon: 'Enlace próximamente',
-    fits: 'Encaja con tu movimiento', noFit: m => `No encaja con el ${m}`,
+    fits: 'Encaja con tu diseño', noFit: m => `No encaja con el ${m}`,
+    crown: (a, b) => `Esfera para corona a las ${a}, tu caja la tiene a las ${b}`,
+    width: (a, b) => `Correa de ${a}mm, tu caja necesita ${b}mm`,
+    illus: 'Ilustración', optional: 'opcional',
     notChosen: 'Sin elegir',
     total: 'Total estimado', ok: 'Todas tus piezas encajan entre sí.',
     pickMovement: 'Elige primero un movimiento para comprobar qué encaja.',
-    warn: (cat, name, m) => `${cat}: “${name}” no encaja con el ${m}.`,
+    warn: (cat, name, why) => `${cat} “${name}”: ${why}.`,
     share: 'Copiar enlace de este diseño', copied: '¡Enlace copiado!',
     reset: 'Empezar de nuevo', progress: (a, b) => `${a} de ${b} piezas`,
     viewSummary: 'Ver diseño', size: (d, l) => `Caja ${d}mm · correa ${l}mm`,
@@ -68,7 +76,7 @@ function formatPrice(n) {
 function findPart(cat, id) { return PARTS[cat].find(p => p.id === id) || null; }
 function art(cat, part) {
   if (part.img) return `<img src="${esc(part.img)}" alt="${esc(nameOf(part))}" loading="lazy" width="400" height="400">`;
-  return WatchArt.partArt(cat, part);
+  return WatchArt.partArt(cat, part) + `<span class="illus-tag">${T.illus}</span>`;
 }
 function buyButton(part, cls) {
   return hasLink(part)
@@ -77,8 +85,10 @@ function buyButton(part, cls) {
 }
 
 // ---------- state (also stored in the URL so builds can be shared) ----------
-const URL_KEYS = { movement: 'mov', kit: 'kit', dial: 'dial', hands: 'hands' };
-const selection = { movement: null, kit: null, dial: null, hands: null };
+const URL_KEYS = { movement: 'mov', kit: 'kit', dial: 'dial', hands: 'hands', strap: 'strap' };
+const selection = { movement: null, kit: null, dial: null, hands: null, strap: null };
+const OPTIONAL = typeof OPTIONAL_CATEGORIES !== 'undefined' ? OPTIONAL_CATEGORIES : [];
+const REQUIRED = CATEGORY_ORDER.filter(c => !OPTIONAL.includes(c));
 (function loadFromUrl() {
   const q = new URLSearchParams(location.search);
   CATEGORY_ORDER.forEach(cat => {
@@ -94,21 +104,58 @@ function saveToUrl() {
 }
 
 // ---------- compatibility engine ----------
-function currentMovement() { return selection.movement ? findPart('movement', selection.movement) : null; }
-function checkCompatibility(cat, part) {
-  const mov = currentMovement();
-  if (cat !== 'movement' && mov && !part.fitsMovementFamily.includes(mov.family)) {
-    return { ok: false, reason: T.noFit(nameOf(mov)) };
+// Returns { ok, reason, known } for one part against the current build.
+// known = there was something chosen to compare it with.
+function sel(cat) { return selection[cat] ? findPart(cat, selection[cat]) : null; }
+function issues(cat, part) {
+  const out = [];
+  const mov = sel('movement'), kit = sel('kit'), dial = sel('dial'), strap = sel('strap');
+  let known = false;
+  const fam = p => p.fitsMovementFamily || [];
+  if (cat === 'movement') {
+    ['kit', 'dial', 'hands'].forEach(c => {
+      const p = sel(c);
+      if (p) { known = true; if (!fam(p).includes(part.family)) out.push(T.noFit(nameOf(p))); }
+    });
+  } else if (cat !== 'strap' && mov) {
+    known = true;
+    if (!fam(part).includes(mov.family)) out.push(T.noFit(nameOf(mov)));
   }
-  return { ok: true, known: cat !== 'movement' && !!mov };
+  if (cat === 'dial' && kit && kit.crown && part.crown) {
+    known = true;
+    if (kit.crown !== part.crown) out.push(T.crown(part.crown, kit.crown));
+  }
+  if (cat === 'kit' && dial && dial.crown && part.crown) {
+    known = true;
+    if (dial.crown !== part.crown) out.push(T.crown(dial.crown, part.crown));
+  }
+  if (cat === 'strap' && kit && kit.lugWidth && part.width) {
+    known = true;
+    if (kit.lugWidth !== part.width) out.push(T.width(part.width, kit.lugWidth));
+  }
+  if (cat === 'kit' && strap && part.lugWidth && strap.width) {
+    known = true;
+    if (strap.width !== part.lugWidth) out.push(T.width(strap.width, part.lugWidth));
+  }
+  return { out, known };
 }
+function checkCompatibility(cat, part) {
+  const { out, known } = issues(cat, part);
+  return out.length ? { ok: false, reason: out[0] } : { ok: true, known };
+}
+// Each conflict is reported once, on the part that depends on the other
+// (dial/hands/kit on the movement, dial on the case, strap on the case).
 function getWarnings() {
-  const mov = currentMovement();
-  if (!mov) return [];
-  return CATEGORY_ORDER.filter(c => c !== 'movement' && selection[c])
-    .map(c => ({ c, p: findPart(c, selection[c]) }))
-    .filter(({ c, p }) => !checkCompatibility(c, p).ok)
-    .map(({ c, p }) => T.warn(T.labels[c], nameOf(p), nameOf(mov)));
+  const w = [];
+  ['kit', 'dial', 'hands', 'strap'].forEach(c => {
+    const p = sel(c);
+    if (!p) return;
+    let { out } = issues(c, p);
+    if (c === 'kit') out = out.filter(r => !sel('dial') || r !== T.crown(sel('dial').crown, p.crown))
+                              .filter(r => !sel('strap') || r !== T.width(sel('strap').width, p.lugWidth));
+    out.forEach(r => w.push(T.warn(T.labels[c], nameOf(p), r)));
+  });
+  return w;
 }
 
 // ---------- rendering ----------
@@ -124,7 +171,7 @@ function renderCategories() {
     <section class="category" id="cat-${cat}" aria-labelledby="h-${cat}">
       <header class="category-heading">
         <span class="idx">${String(i + 1).padStart(2, '0')}</span>
-        <div><h2 id="h-${cat}">${T.labels[cat]}</h2><p>${T.sub[cat]}</p></div>
+        <div><h2 id="h-${cat}">${T.labels[cat]}${OPTIONAL.includes(cat) ? ` <small>(${T.optional})</small>` : ''}</h2><p>${T.sub[cat]}</p></div>
         <span class="hint">${T.available(PARTS[cat].length)}</span>
       </header>
       <div class="parts-grid">
@@ -138,7 +185,8 @@ function partCard(cat, part) {
   const compat = checkCompatibility(cat, part);
   const flag = !compat.ok ? `<div class="flag warn">⚠ ${esc(compat.reason)}</div>`
     : compat.known ? `<div class="flag ok">✓ ${T.fits}</div>` : '';
-  const size = cat === 'kit' && part.diameter ? `<div class="meta">${T.size(part.diameter, part.lugWidth)}</div>` : '';
+  const size = cat === 'kit' && part.diameter ? `<div class="meta">${T.size(part.diameter, part.lugWidth)}</div>`
+    : cat === 'strap' && part.width ? `<div class="meta">${part.width}mm</div>` : '';
   return `
     <article class="part-card${sel ? ' is-selected' : ''}${!compat.ok && !sel ? ' is-incompatible' : ''}">
       <button class="swatch" type="button" data-cat="${cat}" data-id="${esc(part.id)}" aria-pressed="${sel}" aria-label="${T.select}: ${esc(nameOf(part))}">
@@ -167,7 +215,8 @@ function renderSummary() {
   let total = 0, chosen = 0;
   document.getElementById('spec-rows').innerHTML = CATEGORY_ORDER.map(cat => {
     const p = selection[cat] ? findPart(cat, selection[cat]) : null;
-    if (p) { total += p.price; chosen++; }
+    if (p) { total += p.price; if (REQUIRED.includes(cat)) chosen++; }
+    if (!p && OPTIONAL.includes(cat)) return '';
     return `<li class="spec-row">
       <a class="label" href="#cat-${cat}">${T.labels[cat]}</a>
       <span class="value${p ? '' : ' empty'}">${p ? esc(nameOf(p)) : T.notChosen}</span>
@@ -179,11 +228,11 @@ function renderSummary() {
   const warnings = getWarnings();
   const box = document.getElementById('compat-warnings');
   if (warnings.length) box.innerHTML = warnings.map(w => `<div class="warn-item">⚠ ${esc(w)}</div>`).join('');
-  else if (chosen && !selection.movement) box.innerHTML = `<div class="info-item">${T.pickMovement}</div>`;
+  else if (chosen && !selection.movement && !selection.strap) box.innerHTML = `<div class="info-item">${T.pickMovement}</div>`;
   else if (chosen > 1) box.innerHTML = `<div class="all-ok">✓ ${T.ok}</div>`;
   else box.innerHTML = '';
 
-  const n = CATEGORY_ORDER.length;
+  const n = REQUIRED.length;
   document.querySelectorAll('[data-progress-text]').forEach(el => { el.textContent = T.progress(chosen, n); });
   document.querySelectorAll('[data-progress-fill]').forEach(el => { el.style.width = `${(chosen / n) * 100}%`; });
   document.querySelectorAll('[data-total]').forEach(el => { el.textContent = formatPrice(total); });
@@ -224,6 +273,15 @@ document.getElementById('btn-share').addEventListener('click', async e => {
   setTimeout(() => { btn.textContent = T.share; }, 1800);
 });
 document.getElementById('btn-share').textContent = T.share;
+(function pricesChecked() {
+  const el = document.getElementById('prices-checked');
+  const v = typeof SITE_CONFIG !== 'undefined' && SITE_CONFIG.pricesCheckedOn;
+  if (!el || !v) return;
+  const d = new Date(v + '-15T12:00:00');
+  if (isNaN(d)) return;
+  const m = d.toLocaleDateString(LANG === 'es' ? 'es-ES' : 'en-GB', { month: 'long', year: 'numeric' });
+  el.textContent = LANG === 'es' ? `, revisados en ${m}` : `, checked ${m}`;
+})();
 document.getElementById('btn-reset').textContent = T.reset;
 document.getElementById('stage-note').textContent = T.preview;
 document.getElementById('total-label').textContent = T.total;
