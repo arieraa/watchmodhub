@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://arieraa.github.io/watchmodhub/sitemap.xml

@@ -1,84 +1,137 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WatchModHub — Diseña tu propio reloj modificado</title>
-<meta name="description" content="Configura tu reloj modificado eligiendo movimiento, caja, esfera y agujas. Comprobación de compatibilidad al instante, con enlaces directos de compra.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WatchModHub — Build your own custom mechanical watch</title>
+<meta name="description" content="Design your own watch mod: choose a movement, case, dial and hands, see a live preview and get instant compatibility checks. Free and made for beginners.">
+<link rel="canonical" href="https://arieraa.github.io/watchmodhub/">
+<link rel="alternate" hreflang="en" href="https://arieraa.github.io/watchmodhub/">
+<link rel="alternate" hreflang="es" href="https://arieraa.github.io/watchmodhub/es/">
+<link rel="alternate" hreflang="x-default" href="https://arieraa.github.io/watchmodhub/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WatchModHub">
+<meta property="og:title" content="WatchModHub — Build your own custom mechanical watch">
+<meta property="og:description" content="Design your own watch mod: choose a movement, case, dial and hands, see a live preview and get instant compatibility checks. Free and made for beginners.">
+<meta property="og:url" content="https://arieraa.github.io/watchmodhub/">
+<meta property="og:image" content="https://arieraa.github.io/watchmodhub/og-image.png">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b100e">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "WatchModHub", "url": "https://arieraa.github.io/watchmodhub/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need any experience?", "acceptedAnswer": {"@type": "Answer", "text": "No. This site is made for complete beginners. A basic mod (dial, hands, movement and case swap) needs a few cheap tools, a clean table and patience. Read the beginner’s guide first and you will know exactly what to expect."}}, {"@type": "Question", "name": "How much does a custom watch cost?", "acceptedAnswer": {"@type": "Answer", "text": "Most builds land somewhere between €100 and €170 in parts, plus around €30–40 of tools the first time. The builder adds up an estimated total as you choose."}}, {"@type": "Question", "name": "Are the parts guaranteed to fit?", "acceptedAnswer": {"@type": "Answer", "text": "The builder checks every part against the movement family you choose (NH35, NH36 or 8215) and warns you about mismatches. Sellers sometimes change their listings, so always double-check the size and movement written on the product page before you pay."}}, {"@type": "Question", "name": "Do you sell the parts?", "acceptedAnswer": {"@type": "Answer", "text": "No. We link to sellers on AliExpress. You buy directly from them, and their shipping, returns and warranty apply. Some links are affiliate links, which is how this free site is funded."}}, {"@type": "Question", "name": "How long does shipping take?", "acceptedAnswer": {"@type": "Answer", "text": "From AliExpress sellers it usually takes 1 to 4 weeks, depending on where you live and the shipping option. Order all parts at once so they arrive around the same time."}}]}</script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html" aria-label="WatchModHub home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="none" stroke="#cda869" stroke-width="1.3"/><circle cx="16" cy="16" r="10.5" fill="none" stroke="#cda869" stroke-opacity=".4" stroke-width=".8"/><path d="M16 16 L16 7.5 M16 16 L21.5 18.5" stroke="#efe9dc" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="16" r="1.6" fill="#cda869"/></svg><span class="brand-name" data-brand>WatchModHub</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main"><a href="builder.html">Builder</a><a href="guide.html">Beginner’s guide</a><a href="about.html">About</a><a class="lang" href="es/index.html" hreflang="es" lang="es">ES</a><a class="nav-cta" href="builder.html">Start building</a></nav>
+  </div>
+</header>
+<main id="main">
 
-  <header class="site-header">
-    <div class="brand-block">
-      <span class="mark" aria-hidden="true"></span>
+<section class="hero">
+  <div class="container">
+    <div>
+      <span class="kicker">Watch mod configurator</span>
+      <h1>Build the watch <em>nobody else</em> has.</h1>
+      <p class="lead">Choose a movement, case, dial and hands. See your watch come together, get warned the moment two parts don’t fit, and buy every piece with confidence.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="builder.html">Start your build →</a>
+        <a class="btn btn-ghost" href="guide.html">New to modding? Read the guide</a>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+        <div class="ring ring-3"></div><div class="ring"></div><div class="ring ring-2"></div><div class="ring-ticks"></div>
+        <div id="hero-watch"></div>
+      </div>
+  </div>
+  <a class="hero-scroll" href="#how">Scroll</a>
+</section>
+
+<section class="strip"><div class="container"><ul>
+  <li>Every part checked for fit</li><li>Made for first-timers</li><li>Live preview of your watch</li><li>Free, no sign-up</li>
+</ul></div></section>
+
+<section class="section" id="how">
+  <div class="container">
+    <div class="section-head reveal"><span class="kicker">How it works</span><h2>Three steps to a watch that’s yours.</h2></div>
+    <div class="steps reveal">
+      <div class="step"><div class="step-num">01</div><h3>Pick the movement</h3><p>Start with the heart of the watch. It decides which cases, dials and hands will fit.</p></div>
+      <div class="step"><div class="step-num">02</div><h3>Mix the parts</h3><p>Add a case kit, dial and hands, and watch the preview update. If something doesn’t fit, you’ll know instantly.</p></div>
+      <div class="step"><div class="step-num">03</div><h3>Buy and assemble</h3><p>Every part links straight to a seller. Then follow our beginner’s guide to put it together.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head reveal"><span class="kicker">Featured builds</span><h2>Start from a build we love.</h2><p>Open any of these in the builder and make it your own.</p></div>
+    <div class="builds reveal" id="featured-builds" data-builder="builder.html"></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split">
+    <div class="reveal">
+      <span class="kicker">What is a watch mod?</span>
+      <h2 style="font-size:clamp(2rem,4vw,3rem);font-weight:400;margin-top:14px">Four parts. Endless combinations.</h2>
+      <p>A “mod” is a watch you assemble yourself from aftermarket parts. Because so many parts are built around the same few movements, you can combine them like building blocks and end up with a mechanical watch nobody else is wearing.</p>
+      <p><a href="guide.html">Learn the basics in 10 minutes →</a></p>
+    </div>
+    <ul class="parts-list reveal">
+      <li><strong>Movement</strong><span>The automatic engine that keeps time. Everything else must match it.</span></li>
+      <li><strong>Case kit</strong><span>Case, bezel and strap, usually sold together and already matched.</span></li>
+      <li><strong>Dial</strong><span>The face of the watch, and the part that defines its personality.</span></li>
+      <li><strong>Hands</strong><span>Hour, minute and seconds hands, pressed onto the movement.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head reveal"><span class="kicker">Questions</span><h2>Before you start</h2></div>
+    <div class="faq reveal"><details><summary>Do I need any experience?</summary><p>No. This site is made for complete beginners. A basic mod (dial, hands, movement and case swap) needs a few cheap tools, a clean table and patience. Read the beginner’s guide first and you will know exactly what to expect.</p></details><details><summary>How much does a custom watch cost?</summary><p>Most builds land somewhere between €100 and €170 in parts, plus around €30–40 of tools the first time. The builder adds up an estimated total as you choose.</p></details><details><summary>Are the parts guaranteed to fit?</summary><p>The builder checks every part against the movement family you choose (NH35, NH36 or 8215) and warns you about mismatches. Sellers sometimes change their listings, so always double-check the size and movement written on the product page before you pay.</p></details><details><summary>Do you sell the parts?</summary><p>No. We link to sellers on AliExpress. You buy directly from them, and their shipping, returns and warranty apply. Some links are affiliate links, which is how this free site is funded.</p></details><details><summary>How long does shipping take?</summary><p>From AliExpress sellers it usually takes 1 to 4 weeks, depending on where you live and the shipping option. Order all parts at once so they arrive around the same time.</p></details></div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="container reveal">
+    <h2>Ready to design yours?</h2>
+    <p>It takes two minutes, it’s free, and you’ll know exactly what to buy.</p>
+    <a class="btn btn-primary" href="builder.html">Open the builder →</a>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
       <div>
-        <div class="brand" id="brand-name"></div>
-        <div class="tagline" id="brand-tagline"></div>
+        <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="none" stroke="#cda869" stroke-width="1.3"/><circle cx="16" cy="16" r="10.5" fill="none" stroke="#cda869" stroke-opacity=".4" stroke-width=".8"/><path d="M16 16 L16 7.5 M16 16 L21.5 18.5" stroke="#efe9dc" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="16" r="1.6" fill="#cda869"/></svg><span class="brand-name" data-brand>WatchModHub</span></a>
+        <p>A free tool to plan your first watch mod: pick compatible parts, see how they look together, and buy them from trusted sellers.</p>
       </div>
+      <div><h4>Explore</h4><ul>
+        <li><a href="builder.html">Watch builder</a></li>
+        <li><a href="guide.html">Beginner’s guide</a></li>
+        <li><a href="about.html">About &amp; contact</a></li>
+        <li><a href="es/index.html" hreflang="es" lang="es">Español</a></li></ul></div>
+      <div><h4>Legal</h4><ul>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of use</a></li>
+        <li><a href="affiliate-disclosure.html">Affiliate disclosure</a></li></ul></div>
     </div>
-    <nav class="site-nav">
-      <a href="index.html" class="is-active">Inicio</a>
-      <a href="builder.html">Configurador</a>
-    </nav>
-  </header>
-
-  <section class="landing-hero">
-    <div class="landing-hero-inner">
-      <div class="hero-kicker" id="hero-kicker"></div>
-      <h1 id="hero-title"></h1>
-      <p id="hero-body"></p>
-      <a href="builder.html" class="btn-cta">Empieza tu diseño →</a>
-    </div>
-    <div class="landing-hero-diagram" aria-hidden="true">
-      <div class="diagram-ring diagram-ring-1"></div>
-      <div class="diagram-ring diagram-ring-2"></div>
-      <div class="diagram-crosshair"></div>
-    </div>
-  </section>
-
-  <section class="how-it-works">
-    <div class="section-heading">
-      <span class="hero-kicker">CÓMO FUNCIONA</span>
-      <h2>Tres pasos hasta tu reloj</h2>
-    </div>
-    <div class="steps-grid">
-      <div class="step-card">
-        <div class="step-num">01</div>
-        <h3>Elige el movimiento</h3>
-        <p>Empieza por el corazón del reloj. De ahí depende qué esferas, agujas y kits de caja encajarán después.</p>
-      </div>
-      <div class="step-card">
-        <div class="step-num">02</div>
-        <h3>Combina las piezas</h3>
-        <p>Añade kit de caja, esfera y agujas. Si algo no encaja, te lo decimos al instante — nada de sorpresas al recibir el paquete.</p>
-      </div>
-      <div class="step-card">
-        <div class="step-num">03</div>
-        <h3>Compra cada pieza</h3>
-        <p>Cada elección enlaza directo a la compra. Tú decides el ritmo: todo de golpe o pieza a pieza.</p>
-      </div>
-    </div>
-    <div class="how-it-works-cta">
-      <a href="builder.html" class="btn-cta">Ir al configurador →</a>
-    </div>
-  </section>
-
-  <p class="footer-note">
-    Los enlaces de compra son enlaces de afiliado: si compras a través de ellos,
-    puedo recibir una pequeña comisión sin coste extra para ti.
-  </p>
-
-  <script src="data.js"></script>
-  <script>
-    document.getElementById('brand-name').textContent = SITE_CONFIG.brandName;
-    document.getElementById('brand-tagline').textContent = SITE_CONFIG.tagline;
-    document.getElementById('hero-kicker').textContent = SITE_CONFIG.heroKicker;
-    document.getElementById('hero-title').textContent = SITE_CONFIG.heroTitle;
-    document.getElementById('hero-body').textContent = SITE_CONFIG.heroBody;
-    document.title = SITE_CONFIG.brandName + ' — Diseña tu propio reloj modificado';
-  </script>
+    <p class="disclosure">Affiliate disclosure: some links on this site are affiliate links. If you buy through them we may earn a small commission, at no extra cost to you. Calibre references such as NH35, NH36 or 8215 are used only to describe compatibility; WatchModHub is not affiliated with or endorsed by any watch brand or movement manufacturer. © <span data-year>2026</span> WatchModHub.</p>
+  </div>
+</footer>
+<script src="data.js"></script>
+<script src="watch.js"></script>
+<script src="site.js"></script>
 </body>
 </html>
