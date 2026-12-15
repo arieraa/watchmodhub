@@ -78,11 +78,11 @@ const MOVEMENTS = [
     name: 'NH35 automatic',
     nameEs: 'Automático NH35',
     family: 'NH35',
-    price: 65,
+    price: 101,
     img: '',
-    buyLink: '',
-    note: 'The most popular movement for modding. Reliable, hackable, and every part on this site fits it.',
-    noteEs: 'El movimiento más usado para mods. Fiable y con muchísimas piezas compatibles.',
+    buyLink: 'https://s.click.aliexpress.com/e/_c4SaPLQD',
+    note: 'The most popular movement for modding. Genuine Japanese movement: clones often fail, so we only link the original.',
+    noteEs: 'El movimiento más usado para mods. Japonés original: los clones suelen fallar, así que solo enlazamos el original.',
     look: { date: 'date' }
   },
   {
@@ -90,9 +90,9 @@ const MOVEMENTS = [
     name: 'NH36 automatic (day + date)',
     nameEs: 'Automático NH36 (día y fecha)',
     family: 'NH36',
-    price: 75,
+    price: 114.39,
     img: '',
-    buyLink: '',
+    buyLink: 'https://s.click.aliexpress.com/e/_c32bkv5r',
     note: 'Same as the NH35, but it also shows the day of the week.',
     noteEs: 'Igual que el NH35, pero además muestra el día de la semana.',
     look: { date: 'daydate' }
@@ -102,9 +102,9 @@ const MOVEMENTS = [
     name: '8215 automatic (Miyota-type)',
     nameEs: 'Automático 8215 (tipo Miyota)',
     family: 'MIYOTA82',
-    price: 35,
+    price: 42,
     img: '',
-    buyLink: '',
+    buyLink: 'https://s.click.aliexpress.com/e/_c4pv6FJb',
     note: 'Budget alternative. Uses different dials and hands than the NH35.',
     noteEs: 'Alternativa económica. Usa esferas y agujas distintas al NH35.',
     look: { date: 'date' }
@@ -113,53 +113,68 @@ const MOVEMENTS = [
 
 
 // ---------- CASE KITS (case + bezel + strap) -----------------
-// look.shape: 'diver' | 'cushion' | 'dress'
+// look.shape: 'diver' | 'cushion' | 'dress'  (cushion sigue disponible en el dibujo)
 // look.bezel: color del bisel  ·  look.strap: color de la correa
 const CASE_KITS = [
   {
     id: 'kit-diver-classic',
     name: 'Classic diver kit 40mm',
     nameEs: 'Kit diver clásico 40mm',
-    price: 27.99,
+    price: 43.22,
     img: '',
-    buyLink: '',
+    buyLink: 'https://s.click.aliexpress.com/e/_c3ldDkk1',
     fitsMovementFamily: ['NH35', 'NH36'],
     crown: '3',
     diameter: 40,
     lugWidth: 20,
-    note: 'Case, bezel and strap included. A robust diver style with tons of compatible parts.',
-    noteEs: 'Incluye caja, bisel y correa. Estilo diver robusto con muchísimas piezas compatibles.',
+    note: '200m diver case with sapphire crystal, rotating bezel and steel bracelet.',
+    noteEs: 'Caja diver 200 m con cristal de zafiro, bisel giratorio y brazalete de acero.',
     look: { shape: 'diver', steel: '#c9ccce', bezel: '#151a1e', strap: '#2a2f33' }
-  },
-  {
-    id: 'kit-cushion',
-    name: 'Cushion kit 44mm',
-    nameEs: 'Kit cojín 44mm',
-    price: 52.00,
-    img: '',
-    buyLink: '',
-    fitsMovementFamily: ['NH35', 'NH36'],
-    crown: '3',
-    diameter: 44,
-    lugWidth: 22,
-    note: 'Case, bezel and strap included. Cushion shape with real wrist presence.',
-    noteEs: 'Incluye caja, bisel y correa. Forma de cojín, con mucha presencia en la muñeca.',
-    look: { shape: 'cushion', steel: '#bfc3c6', bezel: '#1b2a44', strap: '#3b2a1e' }
   },
   {
     id: 'kit-compact',
     name: 'Compact dress kit 38mm',
     nameEs: 'Kit compacto 38mm',
-    price: 38.00,
+    price: 29.59,
     img: '',
-    buyLink: '',
-    fitsMovementFamily: ['MIYOTA82'],
+    buyLink: 'https://s.click.aliexpress.com/e/_c3nWJjg9',
+    fitsMovementFamily: ['MIYOTA82', 'NH35', 'NH36'],
     crown: '3',
     diameter: 38,
     lugWidth: 18,
-    note: 'Case and strap included. A discreet, slim case made for the 8215.',
-    noteEs: 'Incluye caja y correa. Caja fina y discreta pensada para el 8215.',
+    note: 'Slim 38mm case with sapphire crystal. Made for the 8215, also takes the NH35.',
+    noteEs: 'Caja fina de 38mm con cristal de zafiro. Pensada para el 8215, también admite el NH35.',
     look: { shape: 'dress', steel: '#d4c29a', bezel: '', strap: '#5a3a22' }
+  },
+  {
+    id: 'kit-field-39',
+    name: 'Sport case 39mm',
+    nameEs: 'Caja sport 39mm',
+    price: 24.19,
+    img: '',
+    buyLink: 'https://s.click.aliexpress.com/e/_c41lCfKZ',
+    fitsMovementFamily: ['NH35', 'NH36'],
+    crown: '',
+    diameter: 39,
+    lugWidth: 20,
+    note: 'Polished steel case with sapphire crystal. A versatile everyday size.',
+    noteEs: 'Caja de acero pulido con cristal de zafiro. Un tamaño versátil para diario.',
+    look: { shape: 'dress', steel: '#c9ccce', bezel: '', strap: '#2a2f33' }
+  },
+  {
+    id: 'kit-pilot-black-39',
+    name: 'Black pilot case 39mm',
+    nameEs: 'Caja piloto negra 39mm',
+    price: 23.79,
+    img: '',
+    buyLink: 'https://s.click.aliexpress.com/e/_c3OioglL',
+    fitsMovementFamily: ['NH35', 'NH36'],
+    crown: '',
+    diameter: 39,
+    lugWidth: 20,
+    note: 'Brushed black PVD case with sapphire crystal. Pairs well with a NATO strap.',
+    noteEs: 'Caja negra PVD cepillada con cristal de zafiro. Queda genial con correa NATO.',
+    look: { shape: 'dress', steel: '#2b2d30', bezel: '', strap: '#4a5236' }
   }
 ];
 
@@ -171,9 +186,9 @@ const DIALS = [
     id: 'dial-blue-sunburst',
     name: 'Blue sunburst dial',
     nameEs: 'Esfera azul sunburst',
-    price: 14.00,
+    price: 4.09,
     img: '',
-    buyLink: '',
+    buyLink: 'https://s.click.aliexpress.com/e/_c4UoTdFx',
     fitsMovementFamily: ['NH35', 'NH36'],
     crown: '3',
     note: 'Catches the light with a radial shine.',
@@ -182,29 +197,42 @@ const DIALS = [
   },
   {
     id: 'dial-black-sandwich',
-    name: 'Black sandwich dial',
-    nameEs: 'Esfera negra "sandwich"',
-    price: 16.50,
+    name: 'Black luminous dial',
+    nameEs: 'Esfera negra luminosa',
+    price: 7.19,
     img: '',
-    buyLink: '',
+    buyLink: 'https://s.click.aliexpress.com/e/_c3RbtVY5',
     fitsMovementFamily: ['NH35', 'NH36'],
     crown: '3',
-    note: 'Two-layer dial with cut-out lume markers. Very legible at night.',
-    noteEs: 'Esfera de dos capas con índices luminosos recortados. Muy legible de noche.',
+    note: 'Clean black dial with luminous markers. Very legible at night.',
+    noteEs: 'Esfera negra limpia con índices luminosos. Muy legible de noche.',
     look: { style: 'sandwich', color: '#101214', marker: '#d8e6c8' }
   },
   {
     id: 'dial-miyota-white',
     name: 'Minimal white dial (8215)',
     nameEs: 'Esfera blanca minimalista (8215)',
-    price: 13.00,
+    price: 7.39,
     img: '',
-    buyLink: '',
+    buyLink: 'https://s.click.aliexpress.com/e/_c4F2p4px',
     fitsMovementFamily: ['MIYOTA82'],
     crown: '3',
     note: 'Clean and simple, a classic dress-watch look.',
     noteEs: 'Limpia y sencilla, look de reloj de vestir clásico.',
     look: { style: 'minimal', color: '#efece4', marker: '#1c1f22' }
+  },
+  {
+    id: 'dial-green-sunburst',
+    name: 'Green sunburst dial',
+    nameEs: 'Esfera verde sunburst',
+    price: 4.09,
+    img: '',
+    buyLink: 'https://s.click.aliexpress.com/e/_c4UoTdFx',
+    fitsMovementFamily: ['NH35', 'NH36'],
+    crown: '3',
+    note: 'Deep green with a radial shine. Choose the green version on the page.',
+    noteEs: 'Verde intenso con brillo radial. Elige la versión verde en el anuncio.',
+    look: { style: 'sunburst', color: '#1f4a35', marker: '#e9e6dc' }
   }
 ];
 
@@ -216,9 +244,9 @@ const HANDS = [
     id: 'hands-sword-lume',
     name: 'Sword hands with lume',
     nameEs: 'Agujas tipo espada con lume',
-    price: 9.90,
+    price: 4.79,
     img: '',
-    buyLink: '',
+    buyLink: 'https://s.click.aliexpress.com/e/_c3jc4YcD',
     fitsMovementFamily: ['NH35', 'NH36'],
     note: 'Classic diver hands that glow in the dark.',
     noteEs: 'Agujas diver clásicas que brillan en la oscuridad.',
@@ -228,9 +256,9 @@ const HANDS = [
     id: 'hands-snowflake',
     name: 'Snowflake-style hands',
     nameEs: 'Agujas estilo "snowflake"',
-    price: 11.90,
+    price: 4.59,
     img: '',
-    buyLink: '',
+    buyLink: 'https://s.click.aliexpress.com/e/_c3Te2GJn',
     fitsMovementFamily: ['NH35', 'NH36'],
     note: 'A bold hour hand with a square tip. Instantly recognisable.',
     noteEs: 'Aguja horaria con punta cuadrada. Muy reconocible.',
@@ -240,13 +268,25 @@ const HANDS = [
     id: 'hands-miyota-thin',
     name: 'Slim dress hands (8215)',
     nameEs: 'Agujas finas (8215)',
-    price: 8.50,
+    price: 5.99,
     img: '',
-    buyLink: '',
+    buyLink: 'https://s.click.aliexpress.com/e/_c4kOaHdB',
     fitsMovementFamily: ['MIYOTA82'],
     note: 'Elegant slim hands for a dress watch.',
     noteEs: 'Agujas finas y elegantes para reloj de vestir.',
     look: { style: 'thin', color: '#1c1f22', accent: '#1c1f22' }
+  },
+  {
+    id: 'hands-vintage',
+    name: 'Vintage-style lume hands',
+    nameEs: 'Agujas vintage con lume',
+    price: 5.09,
+    img: '',
+    buyLink: 'https://s.click.aliexpress.com/e/_c3CG7PnL',
+    fitsMovementFamily: ['NH35', 'NH36', 'MIYOTA82'],
+    note: 'Classic tool-watch hands with lume. Versions for NH35 and 8215.',
+    noteEs: 'Agujas clásicas de reloj de herramienta con lume. Hay versión para NH35 y para 8215.',
+    look: { style: 'sword', color: '#e6e3da', accent: '#e6e3da' }
   }
 ];
 
@@ -259,9 +299,9 @@ const STRAPS = [
     id: 'strap-leather-brown-20',
     name: 'Brown leather strap 20mm',
     nameEs: 'Correa de piel marrón 20mm',
-    price: 9.00,
+    price: 3.19,
     img: '',
-    buyLink: '',
+    buyLink: 'https://s.click.aliexpress.com/e/_c3mtEWfX',
     width: 20,
     note: 'Warm vintage look. Quick-release pins, no tools needed.',
     noteEs: 'Look vintage cálido. Pasadores rápidos, sin herramientas.',
@@ -271,37 +311,61 @@ const STRAPS = [
     id: 'strap-nato-olive-20',
     name: 'Olive NATO strap 20mm',
     nameEs: 'Correa NATO verde oliva 20mm',
-    price: 6.00,
+    price: 5.74,
     img: '',
-    buyLink: '',
+    buyLink: 'https://s.click.aliexpress.com/e/_c4DE34lb',
     width: 20,
     note: 'Tough nylon, the classic field-watch strap.',
     noteEs: 'Nailon resistente, la correa clásica de reloj de campo.',
     look: { color: '#4b5531' }
   },
   {
-    id: 'strap-rubber-black-22',
-    name: 'Black rubber strap 22mm',
-    nameEs: 'Correa de caucho negra 22mm',
-    price: 11.00,
-    img: '',
-    buyLink: '',
-    width: 22,
-    note: 'Waterproof and comfortable for divers.',
-    noteEs: 'Resistente al agua y cómoda para relojes diver.',
-    look: { color: '#1a1c1e' }
-  },
-  {
     id: 'strap-leather-black-18',
     name: 'Black leather strap 18mm',
     nameEs: 'Correa de piel negra 18mm',
-    price: 8.00,
+    price: 3.19,
     img: '',
-    buyLink: '',
+    buyLink: 'https://s.click.aliexpress.com/e/_c3mtEWfX',
     width: 18,
     note: 'Slim and formal, made for dress watches.',
     noteEs: 'Fina y formal, para relojes de vestir.',
     look: { color: '#141414' }
+  },
+  {
+    id: 'strap-steel-20',
+    name: 'Solid steel bracelet 20mm',
+    nameEs: 'Brazalete de acero macizo 20mm',
+    price: 11.79,
+    img: '',
+    buyLink: 'https://s.click.aliexpress.com/e/_c2zxc9hP',
+    width: 20,
+    note: 'Solid steel links, oyster or jubilee style. Choose 20mm.',
+    noteEs: 'Eslabones de acero macizo, estilo oyster o jubilee. Elige 20mm.',
+    look: { color: '#b9bdc0' }
+  },
+  {
+    id: 'strap-milanese-20',
+    name: 'Milanese mesh strap 20mm',
+    nameEs: 'Correa milanesa de malla 20mm',
+    price: 3.45,
+    img: '',
+    buyLink: 'https://s.click.aliexpress.com/e/_c4ke2dwh',
+    width: 20,
+    note: 'Steel mesh with quick-release pins. Dressy and light.',
+    noteEs: 'Malla de acero con pasadores rápidos. Elegante y ligera.',
+    look: { color: '#a9adb0' }
+  },
+  {
+    id: 'strap-rubber-black-20',
+    name: 'Black rubber strap 20mm',
+    nameEs: 'Correa de caucho negra 20mm',
+    price: 14.51,
+    img: '',
+    buyLink: 'https://s.click.aliexpress.com/e/_c3hz47Gl',
+    width: 20,
+    note: 'Soft FKM rubber with curved ends, waterproof. Choose 20mm.',
+    noteEs: 'Caucho FKM suave con extremos curvos, resistente al agua. Elige 20mm.',
+    look: { color: '#1b1d1f' }
   }
 ];
 
@@ -314,8 +378,8 @@ const TOOLS = [
     id: 'tool-kit-basic',
     name: 'Watch repair tool kit (case opener, pin tool, tweezers)',
     nameEs: 'Kit de herramientas de relojería (abridor, botador, pinzas)',
-    price: 15.00,
-    buyLink: '',
+    price: 16.89,
+    buyLink: 'https://s.click.aliexpress.com/e/_c2RLhBr7',
     note: 'Everything to open a case back and swap a strap.',
     noteEs: 'Todo lo necesario para abrir la tapa y cambiar la correa.'
   },
@@ -323,8 +387,8 @@ const TOOLS = [
     id: 'tool-hand-press',
     name: 'Hand setting press + hand levers',
     nameEs: 'Prensa para agujas + palancas para quitarlas',
-    price: 12.00,
-    buyLink: '',
+    price: 4.49,
+    buyLink: 'https://s.click.aliexpress.com/e/_c3XH2fuH',
     note: 'Fits hands straight and without scratches. The one tool not to skip.',
     noteEs: 'Coloca las agujas rectas y sin rayar. La herramienta que no debes saltarte.'
   },
@@ -332,8 +396,8 @@ const TOOLS = [
     id: 'tool-movement-holder',
     name: 'Movement holder for NH35 / 8215',
     nameEs: 'Soporte de movimiento para NH35 / 8215',
-    price: 6.00,
-    buyLink: '',
+    price: 5.39,
+    buyLink: 'https://s.click.aliexpress.com/e/_c4oXpMi9',
     note: 'Holds the movement steady while you fit the dial and hands.',
     noteEs: 'Sujeta el movimiento mientras pones la esfera y las agujas.'
   },
@@ -341,10 +405,37 @@ const TOOLS = [
     id: 'tool-blower-gloves',
     name: 'Air blower + finger cots',
     nameEs: 'Pera de aire + dediles',
-    price: 5.00,
-    buyLink: '',
+    price: 6.29,
+    buyLink: 'https://s.click.aliexpress.com/e/_c31sZbNJ',
     note: 'Keeps dust and fingerprints off the dial. Cheap and essential.',
     noteEs: 'Evita polvo y huellas en la esfera. Barato e imprescindible.'
+  },
+  {
+    id: 'tool-spring-bar',
+    name: 'Spring bar tool',
+    nameEs: 'Herramienta para pasadores de correa',
+    price: 3.69,
+    buyLink: 'https://s.click.aliexpress.com/e/_c4qEQK9T',
+    note: 'Swap straps in seconds without scratching the lugs.',
+    noteEs: 'Cambia la correa en segundos sin rayar las asas.'
+  },
+  {
+    id: 'tool-loupe',
+    name: 'Watchmaker loupe',
+    nameEs: 'Lupa de relojero',
+    price: 2.81,
+    buyLink: 'https://s.click.aliexpress.com/e/_c3WxiCMt',
+    note: 'Check for dust and hand alignment before closing the case.',
+    noteEs: 'Para revisar polvo y alineación de agujas antes de cerrar.'
+  },
+  {
+    id: 'tool-cleaning-putty',
+    name: 'Cleaning putty',
+    nameEs: 'Masilla de limpieza',
+    price: 2.24,
+    buyLink: 'https://s.click.aliexpress.com/e/_c31COmZF',
+    note: 'Lifts dust and fingerprints from dials and hands without residue.',
+    noteEs: 'Quita polvo y huellas de esfera y agujas sin dejar restos.'
   }
 ];
 
@@ -357,8 +448,8 @@ const FEATURED_BUILDS = [
     movement: 'mov-nh35', kit: 'kit-diver-classic', dial: 'dial-black-sandwich', hands: 'hands-sword-lume'
   },
   {
-    name: 'Ocean Cushion', nameEs: 'Cojín Océano',
-    movement: 'mov-nh36', kit: 'kit-cushion', dial: 'dial-blue-sunburst', hands: 'hands-snowflake'
+    name: 'Ocean Field', nameEs: 'Campo Océano',
+    movement: 'mov-nh36', kit: 'kit-field-39', dial: 'dial-blue-sunburst', hands: 'hands-snowflake'
   },
   {
     name: 'The Gentleman', nameEs: 'El Caballero',
